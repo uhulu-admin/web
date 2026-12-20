@@ -24,7 +24,7 @@
     
     <title>U Hůlů | Tradiční hospoda a pivnice Most | Skvělé pivo a kvízy</title>
     
-    <meta name="description" content="Hledáte nejlepší hospodu v Mostě? U Hůlů nabízí perfektně ošetřené pivo, skvělou atmosféru a legendární čtvrteční kvízy. Rezervujte si stůl ještě dnes!">
+    <meta name="description" content="DŮLEŽITÉ: Hospoda U Hůlů v Mostě bude od 1. 1. 2027 trvale uzavřena. Do konce roku 2026 nás ještě můžete navštívit – perfektně ošetřené pivo, skvělá atmosféra a legendární čtvrteční kvízy.">
     
     <meta name="keywords" content="hospoda Most, pivnice Most, kam na pivo Most, hospodský kvíz, restaurace Most, čepované pivo">
     
@@ -35,7 +35,7 @@
     <meta property="og:locale" content="cs_CZ">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Hospoda U Hůlů | Nejlepší pivo v Mostě">
-    <meta property="og:description" content="Stavte se na jedno! Poctivá hospoda s atmosférou a pravidelnými akcemi v centru Mostu.">
+    <meta property="og:description" content="Od 1. 1. 2027 trvale uzavřeno. Stavte se ještě na jedno! Poctivá hospoda s atmosférou a pravidelnými akcemi v centru Mostu.">
     <meta property="og:url" content="https://uhulu.cz/">
     <meta property="og:site_name" content="U Hůlů">
     <meta property="og:image" content="https://uhulu.cz/img/IMG_1278.jpg"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
@@ -68,7 +68,8 @@
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
           "opens": "16:00",
-          "closes": "22:00"
+          "closes": "22:00",
+          "validThrough": "2026-12-31"
         }
       ],
       "sameAs": [
@@ -123,6 +124,7 @@
         
         <div class="hero-content">
             <span class="welcome-tag">Vítejte u nás</span>
+            <p class="hero-notice">Od 1. 1. 2027 trvale uzavřeno</p>
             <h1>Tradiční hospoda U Hůlů Most</h1>
             <p>Poctivé pivo, skvělí lidé a jedinečná atmosféra přímo v srdci Mostu.</p>
                 <br>
@@ -130,6 +132,16 @@
                 <a href="/menu/" class="btn-gold">Naše nabídka</a>
                 <a href="#kviz" class="btn-outline">Hospodský kvíz</a>
             </div>
+        </div>
+    </section>
+
+    <section class="closing-notice" id="uzavreni">
+        <div class="notice-inner">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <h2>Od 1. 1. 2027 máme trvale uzavřeno</h2>
+            <p>S lítostí oznamujeme, že provoz hospody U Hůlů ke dni <strong>1. 1. 2027</strong> trvale končí.</p>
+            <p>Do <strong>31. 12. 2026</strong> jsme tu pro vás v běžné otevírací době. Přijďte si s námi dát poslední pivo a děkujeme za všechna ta léta, kdy jste k nám chodili.</p>
+            <p class="notice-date">Poslední otevírací den: 31. 12. 2026</p>
         </div>
     </section>
 
@@ -170,6 +182,7 @@
             <ul class="opening-hours" style="list-style:none; padding:0;">
                 <li>Út - Pá: <time datetime="16:00">16:00</time> - <time datetime="22:00">22:00</time></li>
                 <li style="opacity: 0.7;">So - Po: Zavřeno</li>
+                <li class="closed-permanently">Od 1. 1. 2027 trvale uzavřeno</li>
             </ul>
         </div>
         <div class="footer-col">
@@ -268,6 +281,60 @@
         cookieBanner.style.display = 'none';
         // Zůstává výchozí "denied" (Analytics bude posílat jen anonymní signály bez cookies)
     });
+</script>
+
+<!-- Vyskakovací oznámení o uzavření provozu -->
+<div class="notice-modal" id="notice-modal" role="dialog" aria-modal="true" aria-labelledby="notice-modal-title" hidden>
+    <div class="notice-modal-box">
+        <button type="button" class="notice-close" id="notice-close" aria-label="Zavřít oznámení">&times;</button>
+        <i class="fa-solid fa-beer-mug-empty notice-icon" aria-hidden="true"></i>
+        <h2 id="notice-modal-title">Končíme. Od 1. 1. 2027 trvale uzavřeno</h2>
+        <strong class="notice-big-date">1. 1. 2027</strong>
+        <p>S lítostí oznamujeme, že provoz hospody <strong>U Hůlů</strong> k tomuto dni trvale končí.</p>
+        <p>Do <strong>31. 12. 2026</strong> jsme tu pro vás v běžné otevírací době – přijďte si dát poslední pivo. Děkujeme za všechna ta léta, kdy jste k nám chodili.</p>
+        <button type="button" class="btn-gold" id="notice-ok">Rozumím</button>
+    </div>
+</div>
+
+<script>
+    // Oznámení o uzavření - zobrazí se při každém otevření stránky
+    (function () {
+        const modal = document.getElementById('notice-modal');
+        if (!modal) return;
+
+        const closeBtns = [
+            document.getElementById('notice-close'),
+            document.getElementById('notice-ok')
+        ];
+
+        function openModal() {
+            modal.hidden = false;
+            document.body.classList.add('notice-open');
+            const btn = document.getElementById('notice-ok');
+            if (btn) btn.focus();
+        }
+
+        function closeModal() {
+            modal.hidden = true;
+            document.body.classList.remove('notice-open');
+        }
+
+        closeBtns.forEach(function (b) {
+            if (b) b.addEventListener('click', closeModal);
+        });
+
+        // Kliknutí mimo okno
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+        });
+
+        // Klávesa Esc
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) closeModal();
+        });
+
+        openModal();
+    })();
 </script>
 </body>
 
