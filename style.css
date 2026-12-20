@@ -369,3 +369,181 @@ footer {
     .quiz-box { flex-direction: column; }
     .quiz-info { padding: 2.5rem 1.5rem; }
 }
+/* =========================================
+   OZNÁMENÍ O UZAVŘENÍ PROVOZU
+   ========================================= */
+.closing-notice {
+    background: linear-gradient(135deg, #241f1a, #1a1a1a);
+    border-top: 3px solid var(--accent);
+    border-bottom: 3px solid var(--accent);
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+}
+
+.closing-notice .notice-inner {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.closing-notice i {
+    color: var(--accent);
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.closing-notice h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--accent);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+.closing-notice p {
+    font-size: 1.05rem;
+    color: #ddd;
+    margin-bottom: 0.8rem;
+}
+
+.closing-notice .notice-date {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+}
+
+/* Pruh v hero sekci */
+.hero-notice {
+    display: inline-block;
+    margin-bottom: 1.2rem;
+    padding: 0.5rem 1.2rem;
+    background: rgba(197, 160, 89, 0.15);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.opening-hours .closed-permanently {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(197, 160, 89, 0.3);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* =========================================
+   VYSKAKOVACÍ OZNÁMENÍ O UZAVŘENÍ (MODAL)
+   ========================================= */
+.notice-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+    animation: noticeFadeIn 0.4s ease forwards;
+}
+
+.notice-modal[hidden] { display: none; }
+
+.notice-modal-box {
+    position: relative;
+    max-width: 620px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+    padding: 3rem 2.2rem 2.5rem;
+    background: linear-gradient(160deg, #241f1a, #141414);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    animation: noticePopIn 0.45s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+.notice-modal-box .notice-icon {
+    display: block;
+    font-size: 2.8rem;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+}
+
+.notice-modal-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 5vw, 2.6rem);
+    line-height: 1.25;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+}
+
+.notice-modal-box p {
+    font-size: 1.05rem;
+    color: #ddd;
+    margin-bottom: 1rem;
+}
+
+.notice-modal-box .notice-big-date {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    margin: 1.2rem 0;
+}
+
+.notice-modal-box .btn-gold {
+    margin-top: 1rem;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+.notice-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.9rem;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    transition: var(--transition);
+}
+
+.notice-close:hover { color: var(--accent); }
+
+body.notice-open { overflow: hidden; }
+
+@keyframes noticeFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes noticePopIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notice-modal, .notice-modal-box { animation: none; }
+}
+
+@media (max-width: 600px) {
+    .notice-modal-box { padding: 2.5rem 1.4rem 2rem; }
+}
